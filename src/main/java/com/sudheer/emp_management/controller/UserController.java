@@ -17,8 +17,6 @@ import com.sudheer.emp_management.dtos.LoginResponseDto;
 import com.sudheer.emp_management.dtos.UserDto;
 import com.sudheer.emp_management.entity.User;
 import com.sudheer.emp_management.service.UserService;
-
-import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j

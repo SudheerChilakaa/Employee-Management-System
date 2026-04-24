@@ -1,7 +1,6 @@
 package com.sudheer.emp_management.controller;
 
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -12,10 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-
 import com.sudheer.emp_management.dtos.LeaveRequestCreateDto;
 import com.sudheer.emp_management.entity.LeaveRequest;
-import com.sudheer.emp_management.service.LeaveRequestService;
 import com.sudheer.emp_management.service.LeaveRequestServiceImpl;
 
 import lombok.RequiredArgsConstructor;

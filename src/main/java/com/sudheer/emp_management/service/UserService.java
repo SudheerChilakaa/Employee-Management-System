@@ -1,8 +1,6 @@
 package com.sudheer.emp_management.service;
 
 import java.util.List;
-import java.util.Optional;
-
 import com.sudheer.emp_management.dtos.LoginRequestDto;
 import com.sudheer.emp_management.dtos.LoginResponseDto;
 import com.sudheer.emp_management.dtos.UserDto;

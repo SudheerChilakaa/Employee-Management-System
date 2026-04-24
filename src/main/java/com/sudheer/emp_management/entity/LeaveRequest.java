@@ -1,9 +1,6 @@
 package com.sudheer.emp_management.entity;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-
-import jakarta.annotation.Generated;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

@@ -1,24 +1,16 @@
 package com.sudheer.emp_management.service;
 
 import java.util.List;
-
-import javax.management.RuntimeErrorException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-
 import com.sudheer.emp_management.config.JwtUtil;
 import com.sudheer.emp_management.dtos.LoginRequestDto;
 import com.sudheer.emp_management.dtos.LoginResponseDto;
 import com.sudheer.emp_management.dtos.UserDto;
 import com.sudheer.emp_management.entity.User;
 import com.sudheer.emp_management.entity.User.Role;
-import com.sudheer.emp_management.entity.User.Status;
 import com.sudheer.emp_management.repository.UserRepository;
 
 @Service

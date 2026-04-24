@@ -2,7 +2,6 @@ package com.sudheer.emp_management.service;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,8 +13,6 @@ import com.sudheer.emp_management.entity.ActivityLog;
 import com.sudheer.emp_management.entity.Department;
 import com.sudheer.emp_management.entity.Employee;
 import com.sudheer.emp_management.entity.User;
-import com.sudheer.emp_management.entity.Employee.Gender;
-import com.sudheer.emp_management.entity.Employee.Status;
 import com.sudheer.emp_management.repository.DepartmentRepository;
 import com.sudheer.emp_management.repository.EmployeeRepository;
 import com.sudheer.emp_management.repository.UserRepository;

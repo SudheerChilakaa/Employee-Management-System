@@ -3,7 +3,6 @@ package com.sudheer.emp_management.service;
 import java.time.LocalDate;
 import java.util.List;
 import com.sudheer.emp_management.dtos.AttendanceResponseDto;
-import com.sudheer.emp_management.entity.Attendance;
 
 public interface AttendanceService {
 
