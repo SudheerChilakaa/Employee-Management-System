@@ -1,7 +1,14 @@
 package com.sudheer.emp_management.config;
 
 import java.io.IOException;
+import java.util.Collections;
 import java.util.List;
+
+import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -9,10 +16,6 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import jakarta.servlet.FilterChain;
-import jakarta.servlet.ServletException;
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
 
 @Component
 public class JwtAuthFilter extends OncePerRequestFilter{
@@ -44,8 +47,9 @@ public class JwtAuthFilter extends OncePerRequestFilter{
     		            	    new UsernamePasswordAuthenticationToken(
     		            	        username,
     		            	        null,
-    		            	        List.of(new SimpleGrantedAuthority("ROLE_" + role))
-    		            	    );
+//    		            	        List.of(new SimpleGrantedAuthority("ROLE_" + role))
+    		            	        Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role))
+    		            	    		);
 
     		                	// Set authentication in SecurityContext
     		                SecurityContextHolder.getContext()

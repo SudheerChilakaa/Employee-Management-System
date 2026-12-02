@@ -72,33 +72,29 @@ public class UserServiceImpl implements UserService {
 	public User getUserById(Long id) {
 		return userRepository.findById(id).orElse(null);
 	}
-
-	@Override
-	public User updateUser(Long id, UserDto user) {
-		User existingUser = userRepository.
-				findById(id).orElseThrow(() -> new RuntimeException("User not found"));
-		
-		if(user.getRole() == Role.ADMIN) {
-			long adminCount = userRepository.countByRole(Role.ADMIN);
-			if(adminCount >= adminLimit) {
-				throw new IllegalStateException("Admin limit reached. Maximum allowed admins:" + adminLimit);
-			}
-		}
-		
-		existingUser.setUsername(user.getUsername());
-		if(user.getPassword() != null && !user.getPassword().isEmpty()){
-			existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
-		}
-		existingUser.setRole(user.getRole());
-		existingUser.setStatus(user.getStatus());
-		return userRepository.save(existingUser);
-	}
+	
 
 	@Override
 	public List<User> getAllUsers() {
 		return userRepository.findAll();
 	}
 
+	@Override
+	public User updateUser(Long id, UserDto user) {
+		  // Fetch existing user
+        User existingUser = userRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("User not found with id: " + id));
+
+        // Update fields
+        existingUser.setUsername(user.getUsername());
+        existingUser.setPassword(passwordEncoder.encode(user.getPassword()));
+        existingUser.setRole(user.getRole());
+        existingUser.setStatus(user.getStatus());
+
+        // Save updated user
+        return userRepository.save(existingUser);
+	}
+	
 	@Override
 	public void deleteUser(Long id) {
 		userRepository.findById(id).

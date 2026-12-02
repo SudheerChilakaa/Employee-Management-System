@@ -7,10 +7,10 @@ import lombok.Data;
 @Data
 public class DepartmentDto {
 
-	@JsonProperty("department_name")
+	@JsonProperty("departmentName")
 	private String departmentName;
 
 	@JsonProperty("description")
 	private String description;
-
+	
 }

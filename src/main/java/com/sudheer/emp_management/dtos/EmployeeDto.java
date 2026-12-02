@@ -8,28 +8,28 @@ import com.sudheer.emp_management.entity.Employee.Status;
 @Data
 public class EmployeeDto {
 
-	@JsonProperty("emp_name")
+	@JsonProperty("empName")
 	private String name;
 
-	@JsonProperty("emp_mail")
+	@JsonProperty("empMail")
 	private String email;
 
-	@JsonProperty("emp_contact")
+	@JsonProperty("empContact")
 	private String contact;
 
-	@JsonProperty("emp_gender")
+	@JsonProperty("empGender")
 	private Gender gender;
 
-	@JsonProperty("emp_designation")
+	@JsonProperty("empDesignation")
 	private String designation;
 
-	@JsonProperty("emp_salary")
+	@JsonProperty("empSalary")
 	private Double salary;
 
-	@JsonProperty("emp_status")
+	@JsonProperty("empStatus")
 	private Status status;
 
-	@JsonProperty("department_id")
+	@JsonProperty("departmentId")
 	private Long departmentId;
-
+	
 }

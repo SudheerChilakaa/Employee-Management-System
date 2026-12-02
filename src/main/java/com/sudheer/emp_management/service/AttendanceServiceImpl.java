@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.sudheer.emp_management.dtos.AttendanceResponseDto;
@@ -126,7 +128,10 @@ public class AttendanceServiceImpl implements AttendanceService {
 	    List<Attendance> list = attendanceRepository.findByEmployee(employee);
 
 	    
-	    return list.stream().map(this::mapToDto).toList();
+//	    return list.stream().map(this::mapToDto).toList();
+	    return list.stream()
+	            .map(this::mapToDto)
+	            .collect(Collectors.toList());	
 	    
 //	    return list.stream().map(att -> new AttendanceResponseDto(
 //	                    employee.getEmpId(),
@@ -144,7 +149,10 @@ public class AttendanceServiceImpl implements AttendanceService {
 
 	    List<Attendance> list =  attendanceRepository.findByDate(date);
 
-	    return list.stream().map(this::mapToDto).toList();
+//	    return list.stream().map(this::mapToDto).toList();
+	    return list.stream()
+	            .map(this::mapToDto)
+	            .collect(Collectors.toList());
 	    
 //	    return list.stream()
 //	            .map(att -> new AttendanceResponseDto(
@@ -163,7 +171,11 @@ public class AttendanceServiceImpl implements AttendanceService {
 
 	    List<Attendance> list = attendanceRepository.findAll();
 
-	    return list.stream().map(this::mapToDto).toList();
+//	    return list.stream().map(this::mapToDto).toList();
+
+	    return list.stream()
+	            .map(this::mapToDto)
+	            .collect(Collectors.toList());
 	    
 //	    return list.stream()
 //	            .map(att -> new AttendanceResponseDto(
